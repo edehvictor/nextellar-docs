@@ -6,92 +6,83 @@ date: 2025-03-12
 
 # Nextellar CLI Scaffolding Templates
 
-Nextellars CLI includes support for selecting templates using the `--example` flag, but **no official templates have been released yet**.
-
-This page serves as a placeholder and future reference for when templates become available.
+Nextellar supports shipped scaffold templates through the `--template` flag. Use a template when you want to start from a layout tailored to your project shape instead of relying on a single scaffold.
 
 ---
 
-## Current Status
+## Supported Templates
 
-- The `--example` / `-e` flag is implemented in the CLI.
-- **However, no example names are currently shipped**, and attempting to pass a template name will result in an error.
-- The default scaffold is the only available output at this time.
+### `default`
 
----
+The standard starter for most projects.
 
-## Using the Template Flag (When Templates Become Available)
-
-The syntax for selecting a template will be:
+Best when you want the full recommended Nextellar scaffold out of the box.
 
 ```bash
-npx nextellar my-app --example <template-name>
+npx nextellar my-app --template default
 ```text
 
-Example (future):
+### `minimal`
+
+A leaner starter with less surface area up front.
+
+Best when you want a smaller base to extend yourself.
 
 ```bash
-npx nextellar my-app --example payments-demo
+npx nextellar my-app --template minimal
+```text
+
+### `defi`
+
+A starter oriented toward DeFi-style application flows.
+
+Best when your app will center on wallet-driven financial interactions from day one.
+
+```bash
+npx nextellar my-app --template defi
+```text
+
+---
+
+## Using the Template Flag
+
+Pass the template name during project creation:
+
+```bash
+npx nextellar my-app --template <template-name>
+```text
+
+You can combine templates with the rest of the scaffold flags:
+
+```bash
+npx nextellar my-defi-app \
+  --template defi \
+  --with-contracts \
+  --package-manager pnpm
 ```css
 
-Until templates are released, this command will not function.
-
 ---
 
-## Planned Template Categories
+## Choosing a Template
 
-The following template categories are planned for future releases:
+Use this quick guide when deciding which starter to pick:
 
-### **1. Payments Demo**
+- `default` for the general-purpose full scaffold
+- `minimal` for a smaller baseline with fewer assumptions
+- `defi` for finance-oriented app flows
 
-A starter showing:
+If you also want contract starter code, add `--with-contracts` regardless of the base template.
 
-- Stellar wallet connection
-- Balance viewer
-- Sending payments
-
-### **2. Soroban Contract Demo**
-
-A scaffold for:
-
-- Reading contract data
-- Writing contract data
-- Interacting with Soroban RPC
-
-### **3. Minimal Starter**
-
-A lightweight version of the default scaffold with fewer UI layers.
-
-These are **not yet available**. Documentation will be expanded once templates are officially released.
-
----
-
-## Template Comparison (Future)
-
-Once templates launch, they will be compared across:
-
-- Wallet support
-- Payment flows
-- Contract interaction
-- UI complexity
-- Recommended use cases
-
-This table will be added once specifications are finalized.
-
----
-
-## Roadmap: Custom Templates
-
-A future Nextellar release will introduce support for **user-defined custom templates**, enabling teams to build internal presets.
-
-Planned command:
+## Related Flags
 
 ```bash
-nextellar generate template <name>
+--template <name>
+--with-contracts
+--defaults
 ```bash
 
-More details will be provided once the feature is implemented.
+See also:
 
----
-
-This page will be updated as soon as official scaffolding templates are released in Nextellar.
+- [CLI Flags](/docs/cli/flags)
+- [CLI Options](/docs/cli/options)
+- [CLI Commands](/docs/cli/commands)

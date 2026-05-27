@@ -29,14 +29,22 @@ nextellar <project-name> [options]
 # Basic usage
 nextellar my-stellar-app
 
+# Pick a shipped template
+nextellar my-app --template defi
+
 # With custom package manager
 nextellar my-app --package-manager pnpm
+
+# Include contract scaffolding
+nextellar my-app --with-contracts
 
 # Skip installation
 nextellar my-app --skip-install
 
 # Full customization
 nextellar my-app \
+  --template minimal \
+  --with-contracts \
   --package-manager yarn \
   --horizon-url https://horizon.stellar.org \
   --wallets freighter,xbull \
@@ -63,6 +71,9 @@ Usage: nextellar <project-name> [options]
 Options:
   -t, --typescript         Generate a TypeScript project (default)
   -j, --javascript         Generate a JavaScript project
+  --template <name>        Choose a shipped scaffold template
+  --with-contracts         Include Soroban contract scaffolding
+  --force                  Overwrite an existing target directory
   --horizon-url <url>      Override default Horizon endpoint
   --soroban-url <url>      Override default Soroban RPC endpoint
   -w, --wallets <list>     Comma-separated list of wallet adapters
@@ -97,15 +108,17 @@ When you run `nextellar my-app`, here's what happens:
 ### Step 1: Validation
 
 - Checks if project name is valid
-- Verifies directory doesn't already exist
+- Verifies directory doesn't already exist unless you pass `--force`
 - Validates CLI options
 
 ### Step 2: Scaffolding
 
+- Resolves the requested template
 - Creates project directory
 - Copies template files
 - Substitutes configuration variables
 - Generates package.json
+- Optionally includes contract starter files when `--with-contracts` is enabled
 
 ### Step 3: Installation
 
@@ -139,15 +152,34 @@ npx nextellar stellar-payment-app
 
 Creates a project with default settings:
 
+- Default template selected
 - TypeScript enabled
 - testnet configuration
 - Default wallets (all supported)
 - Automatic dependency installation
 
+### Template Selection
+
+```bash
+npx nextellar defi-dashboard --template defi
+```text
+
+Creates a project using the `defi` scaffold.
+
+### Minimal Starter
+
+```bash
+npx nextellar lean-wallet-app --template minimal --skip-install
+```text
+
+Creates a lighter scaffold and leaves dependency installation for later.
+
 ### Production Configuration
 
 ```bash
 npx nextellar stellar-mainnet-app \
+  --template default \
+  --with-contracts \
   --horizon-url https://horizon.stellar.org \
   --soroban-url https://soroban-rpc.stellar.org \
   --package-manager pnpm
@@ -159,12 +191,14 @@ Creates a mainnet-ready project.
 
 ```bash
 npx nextellar dev-app \
+  --template minimal \
   --skip-install \
   --wallets freighter
 ```text
 
 Creates a project for development:
 
+- Uses the `minimal` scaffold
 - Skips installation (install manually later)
 - Only includes Freighter wallet
 
@@ -176,11 +210,21 @@ npx nextellar my-app --install-timeout 3600000
 
 Increases installation timeout to 1 hour (useful for slow networks).
 
+### Force Existing Directory
+
+```bash
+npx nextellar my-app --force
+```text
+
+Reuses an existing target directory instead of stopping on the initial safety check.
+
 ## Interactive Mode
 
-Currently, Nextellar runs in non-interactive mode. All configuration is done via CLI flags.
+Nextellar can prompt for missing configuration when you run it in a supported interactive terminal. If you omit some scaffold choices, the CLI can guide you through them instead of requiring every flag up front.
 
-**Future Enhancement:** Interactive prompts for configuration (coming soon).
+Use explicit flags when you want a fully scripted run, and use `--defaults` when you want the CLI to accept its default answers without prompting.
+
+Interactive prompting may not run in CI, piped shells, or other non-interactive environments, so those workflows should continue to pass the needed flags directly.
 
 ## Command Aliases
 

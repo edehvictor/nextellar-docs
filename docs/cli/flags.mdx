@@ -76,33 +76,46 @@ npx nextellar my-app --wallets freighter,xbull
 
 ## 4. Template Flags
 
-Use an example or template instead of the default scaffold.
+Choose which shipped scaffold template Nextellar should generate.
 
-| Flag               | Alias | Description                                                                |
-| ------------------ | ----- | -------------------------------------------------------------------------- |
-| `--example <name>` | `-e`  | Generates a project using one of the available Nextellar example templates |
+| Flag                | Alias | Description                              |
+| ------------------- | ----- | ---------------------------------------- |
+| `--template <name>` |       | Select a shipped scaffold template       |
+| `--with-contracts`  |       | Include Soroban contract starter files   |
 
-**Example:**
+**Supported Templates:**
+
+- `default`
+- `minimal`
+- `defi`
+
+**Examples:**
 
 ```bash
-npx nextellar my-app --example payments-demo
+npx nextellar my-app --template default
+npx nextellar my-app --template minimal
+npx nextellar my-app --template defi --with-contracts
 ```css
 
 ---
 
-## 5. Automation & Defaults
+## 5. Scaffold Flow & Defaults
 
-These flags control how interactive or automated the CLI should be.
+These flags control how the scaffold runs and how much the CLI should ask you interactively.
 
-| Flag             | Alias | Description                                     |
-| ---------------- | ----- | ----------------------------------------------- |
-| `--defaults`     | `-d`  | Use all default settings without prompting      |
-| `--skip-install` |       | Generate files but skip dependency installation |
+| Flag                   | Alias | Description                                     |
+| ---------------------- | ----- | ----------------------------------------------- |
+| `--defaults`           | `-d`  | Accept default answers without prompting        |
+| `--force`              |       | Reuse an existing target directory              |
+| `--skip-install`       |       | Generate files but skip dependency installation |
+| `--package-manager <manager>` |       | Choose which package manager to run             |
+| `--install-timeout <ms>` |       | Override the dependency installation timeout    |
 
 **Example:**
 
 ```bash
 npx nextellar my-app --defaults --skip-install
+npx nextellar my-app --force --package-manager pnpm --install-timeout 1800000
 ```css
 
 ---
@@ -131,10 +144,13 @@ You can combine any number of flags in a single command.
 
 ```bash
 npx nextellar my-app \
+  --template defi \
+  --with-contracts \
   --javascript \
   --wallets freighter,ledger \
   --horizon-url https://horizon-testnet.stellar.org \
   --soroban-url https://rpc-futurenet.stellar.org \
+  --package-manager pnpm \
   --skip-install
 ```bash
 

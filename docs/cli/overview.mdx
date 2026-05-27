@@ -126,6 +126,8 @@ npm run dev
 
 ```bash
 npx nextellar my-app \
+  --template minimal \
+  --with-contracts \
   --package-manager pnpm \
   --horizon-url https://horizon.stellar.org \
   --wallets freighter,xbull
@@ -138,6 +140,16 @@ npx nextellar my-app --skip-install
 cd my-app
 pnpm install  # Install with your preferred package manager
 ```css
+
+### Interactive Setup
+
+```bash
+npx nextellar my-app
+```text
+
+In an interactive terminal, Nextellar can prompt for missing scaffold choices such as template selection or whether to include optional pieces of the starter.
+
+If you want a predictable scripted run, pass the relevant flags directly or add `--defaults` to accept the CLI defaults without prompting.
 
 ## Environment Variables
 

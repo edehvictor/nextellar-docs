@@ -113,6 +113,46 @@ nextellar my-app --wallets freighter,xbull,ledger
 nextellar my-app --wallets freighter,albedo,lobstr,xbull,ledger
 ```css
 
+## Template Configuration
+
+### --template
+
+Select which shipped scaffold template to generate.
+
+```bash
+nextellar my-app --template default
+nextellar my-app --template minimal
+nextellar my-app --template defi
+```text
+
+**Default:** `default`
+**Type:** String
+**Supported values:** `default`, `minimal`, `defi`
+
+**Use Cases:**
+
+- Start from the standard full scaffold
+- Use a lighter baseline with `minimal`
+- Bootstrap a DeFi-oriented starter with `defi`
+
+### --with-contracts
+
+Include Soroban contract starter files during project creation.
+
+```bash
+nextellar my-app --with-contracts
+nextellar my-app --template defi --with-contracts
+```text
+
+**Default:** `false`
+**Type:** Boolean
+
+**Use Cases:**
+
+- Start app and contract work in the same scaffold
+- Explore Soroban integration immediately
+- Avoid adding contract boilerplate by hand later
+
 ## Installation Options
 
 ### --skip-install
@@ -185,11 +225,28 @@ nextellar my-app --install-timeout 3600000
 - 30 minutes: `1800000`
 - 1 hour: `3600000`
 
+### --force
+
+Allow the CLI to continue even when the target directory already exists.
+
+```bash
+nextellar my-app --force
+```text
+
+**Default:** `false`
+**Type:** Boolean
+
+**Use Cases:**
+
+- Recreate a scaffold in a prepared directory
+- Overwrite an earlier local attempt
+- Automate regeneration in a controlled workspace
+
 ## Behavior Options
 
 ### --defaults, -d
 
-Skip prompts and use default values.
+Accept default answers without prompting.
 
 ```bash
 nextellar my-app --defaults
@@ -205,9 +262,10 @@ nextellar my-app -d
 - CI/CD pipelines
 - Automated scripts
 - Quick testing
+- Interactive terminals where you want the default flow
 - Non-interactive environments
 
-> **Note:** Currently, Nextellar doesn't have interactive prompts, so this flag is reserved for future use.
+> **Note:** Nextellar can prompt for missing choices in supported interactive terminals. Use `--defaults` to suppress those prompts and continue with the default scaffold answers.
 
 ## Information Options
 
@@ -260,6 +318,7 @@ nextellar dev-app \
 ```bash
 nextellar ci-app \
   --defaults \
+  --template minimal \
   --package-manager npm \
   --install-timeout 600000
 ```text
